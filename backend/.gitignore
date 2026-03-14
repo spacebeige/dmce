@@ -1,0 +1,33 @@
+# .gitignore for backend project
+# Ignore node_modules and logs
+node_modules/
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Ignore environment variable files
+.env
+.env.*
+
+# Ignore OS-specific files
+.DS_Store
+Thumbs.db
+
+# Ignore data and temp files
+data/
+tmp/
+
+# Ignore IDE/editor folders
+.vscode/
+.idea/
+*.swp
+
+# Ignore build outputs
+dist/
+build/
+
+# Ignore API keys and secrets (example for Groq API key)
+# (Assumes you store it in .env or .env.groq)
+.env.groq
