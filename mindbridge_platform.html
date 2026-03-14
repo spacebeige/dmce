@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MindBridge Platform · Student Mental Wellness</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f6f7f9;
+        --surface: #ffffff;
+        --surface-soft: #f2f4f7;
+        --line: #e5e7eb;
+        --text: #1f2937;
+        --muted: #6b7280;
+        --primary: #0f766e;
+        --primary-soft: #e6f4f2;
+        --danger: #b91c1c;
+        --warn: #b45309;
+        --ok: #15803d;
+        --shadow: 0 8px 30px rgba(2, 6, 23, 0.06);
+        --radius: 14px;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+      }
+
+      .app {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        min-height: 100vh;
+      }
+
+      .sidebar {
+        background: var(--surface);
+        border-right: 1px solid var(--line);
+        padding: 22px 16px;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 24px;
+      }
+
+      .logo-mark {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: var(--primary-soft);
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+      }
+
+      .logo h1 {
+        font-size: 16px;
+        line-height: 1.2;
+      }
+
+      .logo p {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .menu {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .menu button {
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--text);
+        text-align: left;
+        border-radius: 10px;
+        padding: 10px 12px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .menu button:hover {
+        background: var(--surface-soft);
+      }
+
+      .menu button.active {
+        background: var(--primary-soft);
+        color: var(--primary);
+        border-color: #cceae6;
+      }
+
+      .content {
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .top {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .title {
+        font-size: 22px;
+        font-weight: 800;
+      }
+
+      .subtitle {
+        color: var(--muted);
+        margin-top: 4px;
+        font-size: 13px;
+      }
+
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--ok);
+        font-size: 12px;
+        font-weight: 700;
+        background: #ecfdf3;
+        border: 1px solid #bbf7d0;
+        padding: 8px 10px;
+        border-radius: 999px;
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--ok);
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 16px;
+      }
+
+      .card h3 {
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .metric {
+        font-size: 28px;
+        font-weight: 800;
+      }
+
+      .helper {
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 6px;
+      }
+
+      .risk-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 9px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .risk-low {
+        color: var(--ok);
+        background: #ecfdf3;
+      }
+
+      .risk-med {
+        color: var(--warn);
+        background: #fffbeb;
+      }
+
+      .risk-high {
+        color: var(--danger);
+        background: #fef2f2;
+      }
+
+      .section {
+        display: none;
+      }
+
+      .section.active {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .list-item {
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--surface-soft);
+      }
+
+      .list-item strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      }
+
+      .schema-wrap {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        padding: 8px;
+        font-size: 12px;
+      }
+
+      th {
+        color: var(--muted);
+        font-weight: 700;
+      }
+
+      .chat-layout {
+        display: grid;
+        grid-template-columns: 1fr 320px;
+        gap: 12px;
+      }
+
+      .chat-box {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px;
+        min-height: 260px;
+        max-height: 420px;
+        overflow-y: auto;
+        background: #fbfcfd;
+      }
+
+      .msg {
+        margin-bottom: 10px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        font-size: 14px;
+        line-height: 1.45;
+      }
+
+      .msg.user {
+        background: #ecfeff;
+        border: 1px solid #bae6fd;
+      }
+
+      .msg.ai {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+      }
+
+      .chat-controls {
+        display: flex;
+        gap: 8px;
+        margin-top: 10px;
+      }
+
+      textarea {
+        width: 100%;
+        resize: vertical;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        padding: 10px;
+        font: inherit;
+        min-height: 70px;
+      }
+
+      button.primary,
+      button.secondary {
+        border: none;
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      button.primary {
+        background: var(--primary);
+        color: white;
+      }
+
+      button.secondary {
+        background: #e5e7eb;
+        color: #111827;
+      }
+
+      .small {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .overview-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 12px;
+      }
+
+      .chart-panel {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 10px;
+        background: #fbfcfd;
+      }
+
+      .bar-wrap {
+        display: flex;
+        align-items: flex-end;
+        gap: 6px;
+        height: 140px;
+      }
+
+      .bar {
+        flex: 1;
+        background: linear-gradient(180deg, #99f6e4, #0f766e);
+        border-radius: 6px 6px 2px 2px;
+        min-height: 8px;
+      }
+
+      .bar-labels {
+        display: flex;
+        gap: 6px;
+        margin-top: 6px;
+      }
+
+      .bar-labels span {
+        flex: 1;
+        text-align: center;
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      .trend-chip {
+        display: inline-flex;
+        gap: 6px;
+        align-items: center;
+        border-radius: 999px;
+        padding: 4px 10px;
+        font-size: 12px;
+        font-weight: 700;
+        margin-top: 8px;
+      }
+
+      .trend-up {
+        background: #ecfdf3;
+        color: var(--ok);
+      }
+
+      .trend-down {
+        background: #eff6ff;
+        color: #1d4ed8;
+      }
+
+      .voice-actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 8px;
+        flex-wrap: wrap;
+      }
+
+      .voice-btn {
+        border: 1px solid var(--line);
+        background: #fff;
+        border-radius: 999px;
+        padding: 8px 12px;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .voice-btn.recording {
+        border-color: #fecaca;
+        color: var(--danger);
+        background: #fff1f2;
+      }
+
+      .voice-pulse {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--danger);
+        display: inline-block;
+        margin-right: 6px;
+        animation: pulse 1.2s infinite;
+      }
+
+      @keyframes pulse {
+        0% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.4; transform: scale(0.75); }
+        100% { opacity: 1; transform: scale(1); }
+      }
+
+      @media (max-width: 1100px) {
+        .grid-3 {
+          grid-template-columns: 1fr;
+        }
+
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+
+        .chat-layout {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 840px) {
+        .app {
+          grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+          height: auto;
+          position: static;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="logo">
+          <div class="logo-mark">MB</div>
+          <div>
+            <h1>MindBridge</h1>
+            <p>Mental Wellness Platform</p>
+          </div>
+        </div>
+
+        <nav class="menu">
+          <button class="active" data-target="overview">Overview</button>
+          <button data-target="architecture">Architecture</button>
+          <button data-target="ingestion">Real-time Ingestion</button>
+          <button data-target="ai">Behavioral Intelligence</button>
+          <button data-target="interventions">Interventions</button>
+          <button data-target="database">Database Integration</button>
+          <button data-target="voice">Voice + LLM</button>
+          <button data-target="privacy">Privacy & Ethics</button>
+          <button data-target="monetization">Monetization</button>
+          <button data-target="scaling">Scalability</button>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <header class="top">
+          <div>
+            <div class="title">Production-Grade Student Mental Wellness System</div>
+            <div class="subtitle">
+              Fully integrated frontend + backend + database blueprint with live API wiring
+            </div>
+          </div>
+          <div class="status"><span class="dot"></span><span id="healthStatus">Checking backend…</span></div>
+        </header>
+
+        <section id="overview" class="section active">
+          <div class="grid-3">
+            <article class="card">
+              <h3>Active User</h3>
+              <div class="metric" id="userName">—</div>
+              <div class="helper" id="userMeta">Loading profile…</div>
+            </article>
+            <article class="card">
+              <h3>Overall Risk</h3>
+              <div class="metric" id="overallRiskValue">—</div>
+              <div id="overallRiskChip" class="risk-chip risk-med">Pending</div>
+            </article>
+            <article class="card">
+              <h3>Intervention Readiness</h3>
+              <div class="metric" id="interventionCount">—</div>
+              <div class="helper">Most recent adaptive intervention recommendations</div>
+            </article>
+          </div>
+
+          <div class="overview-grid">
+            <article class="card">
+              <h3>Risk Trend (last 7 points)</h3>
+              <div class="chart-panel">
+                <div class="bar-wrap" id="riskTrendBars"></div>
+                <div class="bar-labels" id="riskTrendLabels"></div>
+              </div>
+              <div id="riskTrendSummary" class="helper">Loading risk trend…</div>
+            </article>
+            <article class="card">
+              <h3>Weekly Direction</h3>
+              <div id="screenTrend" class="trend-chip trend-down">Screen time: —</div>
+              <div id="sleepTrend" class="trend-chip trend-up">Sleep: —</div>
+              <div id="stepsTrend" class="trend-chip trend-up">Steps: —</div>
+              <div class="helper">Trend compares earliest and latest available data points.</div>
+            </article>
+          </div>
+
+          <div class="grid-2">
+            <article class="card">
+              <h3>Live Behavioral Signal Snapshot</h3>
+              <div class="list" id="signalList"></div>
+            </article>
+            <article class="card">
+              <h3>Risk Explanation</h3>
+              <p id="riskExplanation" style="line-height: 1.6; font-size: 14px">
+                The system computes rolling multimodal risk from smartphone, wearable,
+                environmental, and voice markers.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" class="section">
+          <article class="card">
+            <h3>System Architecture</h3>
+            <div class="list">
+              <div class="list-item"><strong>Client Layer</strong>Mobile apps + web dashboard + wearable connectors + consent manager.</div>
+              <div class="list-item"><strong>Ingestion Layer</strong>API Gateway + event streaming (Kafka-compatible) for smartphone, Fitbit, environmental, and voice events.</div>
+              <div class="list-item"><strong>Processing Layer</strong>Stream analytics computes baseline deltas, detects anomalies, and updates risk in near real time.</div>
+              <div class="list-item"><strong>AI Layer</strong>LLM conversation + behavioral risk engine + intervention recommendation service.</div>
+              <div class="list-item"><strong>Delivery Layer</strong>In-app nudges, chat coaching, guided breathing, digital detox prompts, counselor escalation.</div>
+            </div>
+          </article>
+        </section>
+
+        <section id="ingestion" class="section">
+          <div class="grid-2">
+            <article class="card">
+              <h3>Real-time Data Ingestion Design</h3>
+              <div class="list">
+                <div class="list-item"><strong>Smartphone Signals</strong>Screen time, app usage, unlocks, nighttime usage, and social spikes captured via consented OS APIs.</div>
+                <div class="list-item"><strong>Wearable Signals</strong>Fitbit heart rate, HRV, sleep, activity intensity and stress indicators synced through backend endpoints/webhooks.</div>
+                <div class="list-item"><strong>Environmental Context</strong>Noise level, indoor/outdoor time, location movement patterns for isolation detection.</div>
+                <div class="list-item"><strong>Voice Signals</strong>Transcript + emotional tone + stress markers from conversations feed continuously into risk computation.</div>
+              </div>
+            </article>
+            <article class="card">
+              <h3>Ingestion Endpoints</h3>
+              <div class="small">POST /api/ingest/smartphone</div>
+              <div class="small">POST /api/ingest/wearable</div>
+              <div class="small">POST /api/ingest/environment</div>
+              <div class="small">POST /api/voice/checkin</div>
+              <hr style="margin: 10px 0; border: none; border-top: 1px solid var(--line)" />
+              <p class="small">
+                Each event is normalized, persisted, and used to recompute user risk + interventions.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section id="ai" class="section">
+          <div class="grid-2">
+            <article class="card">
+              <h3>Behavioral Intelligence Engine</h3>
+              <div class="list">
+                <div class="list-item"><strong>Burnout Risk</strong>Sleep debt + HRV dip + rising voice stress + overuse patterns.</div>
+                <div class="list-item"><strong>Academic Stress Spikes</strong>Nighttime activity + high unlock pressure + stress language.</div>
+                <div class="list-item"><strong>Digital Addiction Risk</strong>Social media spikes + compulsive unlock + late usage.</div>
+                <div class="list-item"><strong>Social Isolation Risk</strong>Reduced movement + low outdoor time + low conversation frequency.</div>
+              </div>
+            </article>
+            <article class="card">
+              <h3>Current Risk Vector</h3>
+              <div id="riskVector" class="mono small">Loading…</div>
+            </article>
+          </div>
+        </section>
+
+        <section id="interventions" class="section">
+          <article class="card">
+            <h3>Personalized Intervention Engine</h3>
+            <div id="interventionList" class="list"></div>
+          </article>
+        </section>
+
+        <section id="database" class="section">
+          <article class="card">
+            <h3>Database Schema Integration (Live)</h3>
+            <div class="schema-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Table</th>
+                    <th>Column</th>
+                    <th>Type</th>
+                    <th>PK</th>
+                    <th>NOT NULL</th>
+                  </tr>
+                </thead>
+                <tbody id="schemaRows"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section id="voice" class="section">
+          <div class="chat-layout">
+            <article class="card">
+              <h3>Voice Agent + LLM Conversation</h3>
+              <div class="chat-box" id="chatLog">
+                <div class="msg ai">
+                  Hello, I’m your MindBridge wellness copilot. Share how you are feeling today and I’ll respond with supportive, practical steps.
+                </div>
+              </div>
+              <textarea id="chatInput" placeholder="Describe your current stress, sleep, mood, or study pressure..."></textarea>
+              <div class="voice-actions">
+                <button class="voice-btn" id="startMic">🎤 Start voice input</button>
+                <button class="voice-btn" id="stopMic">⏹ Stop voice input</button>
+                <span class="small" id="sttState">STT idle</span>
+              </div>
+              <div class="chat-controls">
+                <button class="primary" id="sendChat">Send to LLM</button>
+                <button class="secondary" id="speakLast">Play last reply</button>
+              </div>
+            </article>
+            <article class="card">
+              <h3>Google TTS Integration</h3>
+              <p class="small" style="line-height: 1.6; margin-bottom: 8px">
+                Backend calls Google Cloud Text-to-Speech using free-tier quota when configured.
+                If key is unavailable, it gracefully falls back to browser speech synthesis.
+              </p>
+              <div class="list">
+                <div class="list-item"><strong>Endpoint</strong>POST /api/tts</div>
+                <div class="list-item"><strong>Primary</strong>Google Cloud TTS (MP3 base64)</div>
+                <div class="list-item"><strong>Fallback</strong>Window SpeechSynthesis API</div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="privacy" class="section">
+          <article class="card">
+            <h3>Privacy, Ethics, and Safety</h3>
+            <div class="list">
+              <div class="list-item"><strong>Explicit Consent</strong>Granular opt-in by data category (smartphone, wearable, voice, location, surveys).</div>
+              <div class="list-item"><strong>Data Protection</strong>TLS in transit, encrypted storage, least-privilege access and audit logs.</div>
+              <div class="list-item"><strong>Ethical AI</strong>Non-diagnostic, supportive responses with transparent risk explanations.</div>
+              <div class="list-item"><strong>Crisis Escalation</strong>Self-harm related language triggers immediate escalation guidance and human support pathways.</div>
+            </div>
+          </article>
+        </section>
+
+        <section id="monetization" class="section">
+          <div class="grid-2">
+            <article class="card">
+              <h3>Tier 1 · Free (College Partnership)</h3>
+              <div class="list">
+                <div class="list-item">Core wellness tracking and AI check-ins.</div>
+                <div class="list-item">College-sponsored access model (B2B2C).</div>
+                <div class="list-item">3–4 counselor sessions coordinated with faculty support.</div>
+              </div>
+            </article>
+            <article class="card">
+              <h3>Tier 2 · Freemium Individual</h3>
+              <div class="list">
+                <div class="list-item">Advanced behavioral insights and proactive coaching.</div>
+                <div class="list-item">Deeper LLM-guided plans + prioritized therapist routing.</div>
+                <div class="list-item">Monthly fixed therapy package and personalized analytics.</div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="scaling" class="section">
+          <article class="card">
+            <h3>Scalability Strategy (50,000 → 5,000,000 users)</h3>
+            <div class="list">
+              <div class="list-item"><strong>Distributed Event Pipeline</strong>Partitioned stream topics by user and region for ordered processing.</div>
+              <div class="list-item"><strong>Horizontal API Scaling</strong>Stateless ingestion and chat services behind load balancers.</div>
+              <div class="list-item"><strong>Low-latency Analytics</strong>Incremental risk recomputation with bounded response targets (&lt;200ms at P99 where feasible).</div>
+              <div class="list-item"><strong>Data Lifecycle</strong>Hot/warm/cold tiering for cost-efficient long-term storage.</div>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const API_BASE = "http://localhost:8787";
+      const DEMO_USER_ID = "student-demo-001";
+      let lastAssistantReply = "";
+      let recognition = null;
+      let isListening = false;
+      let interimTranscript = "";
+
+      const speechRecognitionApi =
+        window.SpeechRecognition || window.webkitSpeechRecognition || null;
+
+      function formatPercent(raw) {
+        const num = Number(raw || 0);
+        return `${Math.round(num * 100)}%`;
+      }
+
+      function getRiskClass(value) {
+        if (value >= 0.72) return "risk-high";
+        if (value >= 0.45) return "risk-med";
+        return "risk-low";
+      }
+
+      function toRiskLabel(value) {
+        if (value >= 0.72) return "High risk";
+        if (value >= 0.45) return "Moderate risk";
+        return "Low risk";
+      }
+
+      function addMessage(role, text) {
+        const log = document.getElementById("chatLog");
+        const el = document.createElement("div");
+        el.className = `msg ${role}`;
+        el.textContent = text;
+        log.appendChild(el);
+        log.scrollTop = log.scrollHeight;
+      }
+
+      function toSignedValue(value, unit = "") {
+        const rounded = Number(value || 0).toFixed(1);
+        const sign = Number(value) > 0 ? "+" : "";
+        return `${sign}${rounded}${unit}`;
+      }
+
+      function renderRiskTrend(riskTrend = []) {
+        const bars = document.getElementById("riskTrendBars");
+        const labels = document.getElementById("riskTrendLabels");
+        const summary = document.getElementById("riskTrendSummary");
+
+        if (!riskTrend.length) {
+          bars.innerHTML = "<div class='small'>No risk trend yet</div>";
+          labels.innerHTML = "";
+          summary.textContent = "Risk trend will appear after multiple check-ins.";
+          return;
+        }
+
+        const normalized = riskTrend.map((p) => Math.round((p.overallRisk || 0) * 100));
+        bars.innerHTML = normalized
+          .map((value) => `<div class='bar' style='height:${Math.max(8, value)}%' title='${value}%'></div>`)
+          .join("");
+
+        labels.innerHTML = riskTrend
+          .map((point) => {
+            const date = new Date(point.at || Date.now());
+            return `<span>${date.toLocaleDateString(undefined, { month: "short", day: "numeric" })}</span>`;
+          })
+          .join("");
+
+        const first = normalized[0];
+        const last = normalized[normalized.length - 1];
+        const delta = last - first;
+        const direction = delta > 0 ? "up" : delta < 0 ? "down" : "stable";
+        summary.textContent = `Risk trend is ${direction} (${delta > 0 ? "+" : ""}${delta} pts across period).`;
+      }
+
+      async function checkHealth() {
+        const status = document.getElementById("healthStatus");
+        try {
+          const res = await fetch(`${API_BASE}/api/health`);
+          const data = await res.json();
+          status.textContent = data.ok ? "Backend online" : "Backend issue";
+        } catch {
+          status.textContent = "Backend offline (start server)";
+        }
+      }
+
+      async function loadProfileAndRisk() {
+        try {
+          const [profileRes, dashboardRes] = await Promise.all([
+            fetch(`${API_BASE}/api/profile/${DEMO_USER_ID}`),
+            fetch(`${API_BASE}/api/dashboard/${DEMO_USER_ID}`)
+          ]);
+
+          if (!profileRes.ok || !dashboardRes.ok) {
+            throw new Error("Unable to load profile/dashboard");
+          }
+
+          const profileData = await profileRes.json();
+          const dashboardData = await dashboardRes.json();
+
+          document.getElementById("userName").textContent = profileData.user.full_name;
+          document.getElementById("userMeta").textContent = `${profileData.user.housing_type} · ${profileData.subscription?.tier || "free"}`;
+
+          const overallRisk = Number(
+            dashboardData.risk.overall_risk ?? dashboardData.risk.overallRisk ?? 0
+          );
+
+          document.getElementById("overallRiskValue").textContent = formatPercent(overallRisk);
+          const riskChip = document.getElementById("overallRiskChip");
+          riskChip.className = `risk-chip ${getRiskClass(overallRisk)}`;
+          riskChip.textContent = toRiskLabel(overallRisk);
+
+          document.getElementById("riskExplanation").textContent =
+            dashboardData.risk.explanation ||
+            "Risk explanation unavailable. In production this is generated by the behavioral intelligence engine.";
+
+          const signals = dashboardData.signals || {};
+          const signalRows = [
+            [`Screen time`, `${Math.round(signals.screenTimeMin || 0)} min/day`],
+            [`Night usage`, `${Math.round(signals.nighttimeUsageMin || 0)} min`],
+            [`Sleep`, `${Number(signals.sleepHours || 0).toFixed(1)} h`],
+            [`HRV`, `${Math.round(signals.hrv || 0)} ms`],
+            [`Steps`, `${Math.round(signals.steps || 0)}`],
+            [`Outdoor time`, `${Math.round(signals.outdoorMinutes || 0)} min`]
+          ];
+
+          document.getElementById("signalList").innerHTML = signalRows
+            .map(
+              ([k, v]) => `<div class="list-item"><strong>${k}</strong><span class="small">${v}</span></div>`
+            )
+            .join("");
+
+          const interventions = dashboardData.interventions || [];
+          document.getElementById("interventionCount").textContent = String(interventions.length);
+
+          const trendOverview = dashboardData.trendOverview || {};
+          const riskTrend = trendOverview.riskTrend || [];
+          renderRiskTrend(riskTrend);
+
+          const screenTrend = document.getElementById("screenTrend");
+          const sleepTrend = document.getElementById("sleepTrend");
+          const stepsTrend = document.getElementById("stepsTrend");
+
+          const screenDelta = Number(trendOverview.screenTimeDelta || 0);
+          const sleepDelta = Number(trendOverview.sleepDelta || 0);
+          const stepsDelta = Number(trendOverview.stepsDelta || 0);
+
+          screenTrend.className = `trend-chip ${screenDelta <= 0 ? "trend-up" : "trend-down"}`;
+          sleepTrend.className = `trend-chip ${sleepDelta >= 0 ? "trend-up" : "trend-down"}`;
+          stepsTrend.className = `trend-chip ${stepsDelta >= 0 ? "trend-up" : "trend-down"}`;
+
+          screenTrend.textContent = `Screen time: ${toSignedValue(screenDelta, " min")}`;
+          sleepTrend.textContent = `Sleep: ${toSignedValue(sleepDelta, " h")}`;
+          stepsTrend.textContent = `Steps: ${toSignedValue(stepsDelta, "")}`;
+
+          document.getElementById("riskVector").textContent = JSON.stringify(
+            {
+              burnout: dashboardData.risk.burnout_risk ?? dashboardData.risk.burnoutRisk,
+              academicStress:
+                dashboardData.risk.academic_stress_risk ?? dashboardData.risk.academicStressRisk,
+              digitalAddiction:
+                dashboardData.risk.digital_addiction_risk ?? dashboardData.risk.digitalAddictionRisk,
+              sleepDisruption:
+                dashboardData.risk.sleep_disruption_risk ?? dashboardData.risk.sleepDisruptionRisk,
+              socialIsolation:
+                dashboardData.risk.social_isolation_risk ?? dashboardData.risk.socialIsolationRisk,
+              overall: overallRisk
+            },
+            null,
+            2
+          );
+
+          document.getElementById("interventionList").innerHTML = interventions.length
+            ? interventions
+                .map(
+                  (item) =>
+                    `<div class="list-item"><strong>${item.title}</strong>${item.description}<div class="small" style="margin-top:6px">Severity: ${item.severity}</div></div>`
+                )
+                .join("")
+            : `<div class="list-item">No interventions yet. A check-in will generate personalized interventions.</div>`;
+        } catch (error) {
+          document.getElementById("userName").textContent = "Demo profile unavailable";
+          document.getElementById("userMeta").textContent = "Start backend to load data";
+          document.getElementById("signalList").innerHTML = `<div class="list-item">${error.message}</div>`;
+        }
+      }
+
+      function ensureSpeechRecognition() {
+        if (!speechRecognitionApi) {
+          document.getElementById("sttState").textContent =
+            "STT unavailable in this browser. Use manual text input.";
+          return null;
+        }
+
+        if (recognition) {
+          return recognition;
+        }
+
+        recognition = new speechRecognitionApi();
+        recognition.lang = "en-US";
+        recognition.continuous = true;
+        recognition.interimResults = true;
+
+        recognition.onstart = () => {
+          isListening = true;
+          document.getElementById("startMic").classList.add("recording");
+          document.getElementById("startMic").innerHTML =
+            '<span class="voice-pulse"></span>Listening…';
+          document.getElementById("sttState").textContent =
+            "STT active — speak naturally and press stop when done.";
+        };
+
+        recognition.onresult = (event) => {
+          const textArea = document.getElementById("chatInput");
+          let finalTranscript = "";
+          let runningInterim = "";
+
+          for (let i = event.resultIndex; i < event.results.length; i += 1) {
+            const segment = event.results[i][0].transcript;
+            if (event.results[i].isFinal) {
+              finalTranscript += `${segment} `;
+            } else {
+              runningInterim += segment;
+            }
+          }
+
+          if (finalTranscript.trim()) {
+            textArea.value = `${textArea.value} ${finalTranscript}`.trim();
+          }
+
+          interimTranscript = runningInterim;
+          if (runningInterim.trim()) {
+            document.getElementById("sttState").textContent = `Heard: ${runningInterim}`;
+          }
+        };
+
+        recognition.onerror = (event) => {
+          document.getElementById("sttState").textContent = `STT error: ${event.error}`;
+        };
+
+        recognition.onend = () => {
+          isListening = false;
+          document.getElementById("startMic").classList.remove("recording");
+          document.getElementById("startMic").innerHTML = "🎤 Start voice input";
+          if (interimTranscript.trim()) {
+            document.getElementById("sttState").textContent =
+              `STT paused. Last interim: ${interimTranscript}`;
+          } else {
+            document.getElementById("sttState").textContent = "STT idle";
+          }
+        };
+
+        return recognition;
+      }
+
+      function startMicInput() {
+        const engine = ensureSpeechRecognition();
+        if (!engine || isListening) return;
+        interimTranscript = "";
+        engine.start();
+      }
+
+      function stopMicInput() {
+        if (!recognition || !isListening) return;
+        recognition.stop();
+      }
+
+      async function loadSchema() {
+        const target = document.getElementById("schemaRows");
+        try {
+          const res = await fetch(`${API_BASE}/api/schema`);
+          if (!res.ok) throw new Error("Schema fetch failed");
+          const data = await res.json();
+          target.innerHTML = data.tables
+            .flatMap((table) =>
+              table.columns.map(
+                (col) => `
+                  <tr>
+                    <td class="mono">${table.table}</td>
+                    <td class="mono">${col.name}</td>
+                    <td class="mono">${col.type}</td>
+                    <td>${col.isPrimaryKey ? "Yes" : "No"}</td>
+                    <td>${col.notNull ? "Yes" : "No"}</td>
+                  </tr>
+                `
+              )
+            )
+            .join("");
+        } catch {
+          target.innerHTML = `<tr><td colspan="5">Unable to fetch schema. Start backend server first.</td></tr>`;
+        }
+      }
+
+      async function sendChat() {
+        const input = document.getElementById("chatInput");
+        const message = input.value.trim();
+        if (!message) return;
+
+        addMessage("user", message);
+        input.value = "";
+
+        try {
+          const res = await fetch(`${API_BASE}/api/voice/checkin`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              userId: DEMO_USER_ID,
+              transcript: message,
+              emotionalToneScore: 45,
+              stressMarkerScore: 58,
+              conversationFrequency: 3
+            })
+          });
+
+          if (!res.ok) throw new Error("Chat endpoint failed");
+          const data = await res.json();
+          const reply = data.llm?.reply || "I could not generate a response.";
+          lastAssistantReply = reply;
+          addMessage("ai", reply);
+
+          const voiceStats = data.voiceStats;
+          if (voiceStats) {
+            document.getElementById("sttState").textContent = `Voice sessions: ${voiceStats.count} · Avg stress marker: ${Math.round(
+              voiceStats.avgStressMarker || 0
+            )}`;
+          }
+
+          await loadProfileAndRisk();
+        } catch (error) {
+          addMessage("ai", `I couldn't reach the backend service right now. ${error.message}`);
+        }
+      }
+
+      async function speakLastReply() {
+        if (!lastAssistantReply) {
+          return;
+        }
+
+        try {
+          const res = await fetch(`${API_BASE}/api/tts`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text: lastAssistantReply })
+          });
+
+          if (!res.ok) throw new Error("TTS endpoint failed");
+          const data = await res.json();
+
+          if (!data.fallback && data.audioContent) {
+            const audio = new Audio(`data:audio/mp3;base64,${data.audioContent}`);
+            await audio.play();
+            return;
+          }
+
+          if ("speechSynthesis" in window) {
+            const utterance = new SpeechSynthesisUtterance(lastAssistantReply);
+            utterance.rate = 1;
+            utterance.pitch = 1;
+            window.speechSynthesis.speak(utterance);
+          }
+        } catch {
+          if ("speechSynthesis" in window) {
+            const utterance = new SpeechSynthesisUtterance(lastAssistantReply);
+            window.speechSynthesis.speak(utterance);
+          }
+        }
+      }
+
+      function setupTabs() {
+        const buttons = [...document.querySelectorAll(".menu button")];
+        const sections = [...document.querySelectorAll(".section")];
+
+        buttons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            buttons.forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            const target = btn.dataset.target;
+            sections.forEach((section) => {
+              section.classList.toggle("active", section.id === target);
+            });
+          });
+        });
+      }
+
+      document.getElementById("sendChat").addEventListener("click", sendChat);
+      document.getElementById("speakLast").addEventListener("click", speakLastReply);
+      document.getElementById("startMic").addEventListener("click", startMicInput);
+      document.getElementById("stopMic").addEventListener("click", stopMicInput);
+
+      setupTabs();
+      checkHealth();
+      loadProfileAndRisk();
+      loadSchema();
+    </script>
+  </body>
+</html>
